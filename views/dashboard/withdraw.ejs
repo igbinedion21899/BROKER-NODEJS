@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Withdraw - <%= siteName %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+</head>
+<body class="m-0 font-sans bg-[#0a0a0a] text-white flex h-screen overflow-hidden text-[12px]">
+    <aside id="sidebar" class="w-[34px] bg-[#141414] flex flex-col h-screen border-r border-[#242424] transition-[width] duration-300 ease-in-out whitespace-nowrap z-[100] shrink-0">
+        <ul class="list-none p-0 mt-[32px] mb-0">
+            <li class="border-b border-[#1f1f1f]"><a href="/dashboard" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e67e22] min-w-[34px] text-center fa fa-broadcast-tower"></i><span class="opacity-0 text-[11px]">Trade Center</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/dashboard/deposit" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e67e22] min-w-[34px] text-center fa fa-dollar-sign"></i><span class="opacity-0 text-[11px]">Fund Account</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/dashboard/withdraw" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e67e22] min-w-[34px] text-center far fa-credit-card"></i><span class="opacity-0 text-[11px]">Place Withdraw</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/dashboard/verification" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e67e22] min-w-[34px] text-center fa fa-id-card"></i><span class="opacity-0 text-[11px]">ID Verification</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/dashboard/password" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e67e22] min-w-[34px] text-center ti-lock"></i><span class="opacity-0 text-[11px]">Update Password</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/dashboard/profile" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e67e22] min-w-[34px] text-center ti-user"></i><span class="opacity-0 text-[11px]">Profile</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/dashboard/logout" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e67e22] min-w-[34px] text-center ti-close"></i><span class="opacity-0 text-[11px]">Log Out</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden min-w-0 w-full">
+        <nav class="bg-[#181818] h-[32px] flex justify-start gap-2.5 items-center px-2.5 border-b border-[#252525] shrink-0">
+            <button id="sidebarToggle" type="button" class="bg-transparent border-0 text-[#d4d4d4] text-[0.82rem] cursor-pointer p-0 hover:text-white"><i class="fa fa-bars"></i></button>
+            <%- include("../partials/site-brand", {
+                brandClass: "inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase text-white no-underline",
+                logoClass: "h-5 w-5 object-contain",
+                iconContainerClass: "h-5 w-5 rounded bg-[#141414] border border-[#282828] flex items-center justify-center",
+                iconClass: "fa fa-broadcast-tower text-[#ff9800] text-[9px]",
+                brandTextClass: "max-w-[120px] truncate"
+            }) %>
+            <div class="ml-auto text-[#cfcfcf] text-[11px] flex items-center gap-1">
+                <span>Hi, <%= user.firstname %></span>
+                <i class="fa fa-chevron-down text-[8.5px] text-[#8e8e8e]"></i>
+            </div>
+        </nav>
+
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 bg-[#0c0c0c] w-full min-w-0">
+            <div class="mb-4 pb-3 border-b border-[#242424] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5">
+                <h1 class="m-0 text-[1.15rem] sm:text-[1.3rem] font-normal text-[#ff9800]">Place Withdraw</h1>
+                <div class="bg-[#141414] border border-[#262626] py-1.5 px-3 rounded text-[11px] sm:text-[12px]">
+                    Available Balance: <span class="text-[#2ecc71] font-bold ml-1"><%= user.currency %> <%= user.profit ? user.profit.toString() : "0" %></span>
+                </div>
+            </div>
+
+            <% if (!withdrawalState) { %>
+            <div class="bg-[#141414] p-3.5 sm:p-6 rounded-md shadow-lg border border-[#262626] max-w-[700px] mx-auto">
+                <% if (errorMessage) { %>
+                    <div role="alert" class="py-2.5 px-3 rounded mb-4 text-center text-[11px] bg-[#e74c3c]/20 border border-[#e74c3c] text-[#e74c3c]"><%= errorMessage %></div>
+                <% } %>
+
+                <form action="/dashboard/withdraw" method="post">
+                        <div class="mb-3.5">
+                            <label for="withdrawMethod" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Withdrawal Method</label>
+                            <select name="method" id="withdrawMethod" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                                <option value="Bitcoin" <%= formValues.method === "Bitcoin" ? "selected" : "" %>>Bitcoin (BTC)</option>
+                                <option value="Ethereum" <%= formValues.method === "Ethereum" ? "selected" : "" %>>Ethereum (ETH)</option>
+                                <option value="Bank Transfer" <%= formValues.method === "Bank Transfer" ? "selected" : "" %>>Bank Transfer</option>
+                                <option value="Paypal" <%= formValues.method === "Paypal" ? "selected" : "" %>>PayPal</option>
+                                <option value="Cashapp" <%= formValues.method === "Cashapp" ? "selected" : "" %>>Cashapp</option>
+                            </select>
+                        </div>
+
+                        <div id="fields-crypto" class="hidden mb-3.5">
+                            <label id="cryptoLabel" for="wallet-address" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Receiving Bitcoin Address</label>
+                            <input type="text" name="wallet_address" id="wallet-address" maxlength="300" value="<%= formValues.walletAddress %>" placeholder="Enter your wallet address" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                        </div>
+
+                        <div id="fields-bank" class="hidden">
+                            <div class="mb-3.5">
+                                <label for="bank-name" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Bank Name</label>
+                                <input type="text" name="bank_name" id="bank-name" maxlength="100" value="<%= formValues.bankName %>" placeholder="Enter your bank name" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                            </div>
+                            <div class="mb-3.5">
+                                <label for="account-name" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Account Holder Name</label>
+                                <input type="text" name="account_name" id="account-name" maxlength="100" value="<%= formValues.accountName %>" placeholder="Enter account holder name" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                            </div>
+                            <div class="mb-3.5">
+                                <label for="account-number" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Account Number</label>
+                                <input type="text" name="account_number" id="account-number" maxlength="100" value="<%= formValues.accountNumber %>" placeholder="Enter account number" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                            </div>
+                            <div class="mb-3.5">
+                                <label for="routing-number" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Routing Number</label>
+                                <input type="text" name="routing_number" id="routing-number" maxlength="100" value="<%= formValues.routingNumber %>" placeholder="Enter routing number" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div id="fields-paypal" class="hidden mb-3.5">
+                            <label for="paypal-email" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">PayPal Email</label>
+                            <input type="email" name="paypal_email" id="paypal-email" maxlength="254" value="<%= formValues.paypalEmail %>" placeholder="Enter your PayPal email" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                        </div>
+
+                        <div id="fields-cashapp" class="hidden mb-3.5">
+                            <label for="cashtag" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Cashapp Cashtag</label>
+                            <input type="text" name="cashtag" id="cashtag" maxlength="100" value="<%= formValues.cashtag %>" placeholder="Enter your $Cashtag" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                        </div>
+
+                        <div class="mb-3.5">
+                            <label for="withdrawal-amount" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Amount to Withdraw (<%= user.currency %>)</label>
+                            <input id="withdrawal-amount" type="number" min="50" step="0.01" name="amount" value="<%= formValues.amount %>" placeholder="0.00" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                        </div>
+
+                        <button type="button" id="btnContinue" class="bg-[#ff9800] text-white py-2.5 px-4 w-full border-0 rounded text-[11px] sm:text-[12px] font-bold cursor-pointer transition-all duration-200 mt-3 uppercase tracking-[0.8px] hover:bg-[#e68a00]">Continue</button>
+
+                        <div id="pinModal" class="hidden fixed inset-0 z-[1000] bg-black/80 backdrop-blur-[4px]" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+                            <div class="bg-[#141414] my-[15vh] mx-auto p-5 sm:p-6 border border-[#2c2c2c] rounded-md w-[90%] max-w-[380px] relative text-white shadow-2xl">
+                                <button type="button" id="closePinModal" aria-label="Close PIN dialog" class="text-[#aaa] bg-transparent border-0 absolute top-4 right-4 text-[22px] font-bold cursor-pointer leading-none hover:text-white">&times;</button>
+                                <h2 id="pin-modal-title" class="mt-0 text-[1.1rem] text-[#ff9800] border-b border-[#242424] pb-2.5 mb-4 font-normal">Security Verification</h2>
+                                <div class="mb-4">
+                                    <label for="withdrawal-pin" class="block mb-1.5 text-[#bbb] text-[11px] sm:text-[12px]">Withdrawal PIN</label>
+                                    <p class="mt-0 mb-2 text-[#e74c3c] text-[10px]">Contact Live Chat for your withdrawal PIN.</p>
+                                    <input type="password" name="withdrawal_pin" id="withdrawal-pin" maxlength="100" autocomplete="off" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                                </div>
+                                <button type="submit" class="bg-[#2ecc71] text-white py-2.5 px-4 w-full border-0 rounded text-[11px] sm:text-[12px] font-bold cursor-pointer uppercase tracking-[0.8px] hover:bg-[#27ae60]">Confirm Withdrawal</button>
+                            </div>
+                        </div>
+                </form>
+            </div>
+            <% } else if (successMessage) { %>
+                <div role="status" class="py-2.5 px-3 rounded mb-4 text-center text-[11px] bg-[#2ecc71]/20 border border-[#2ecc71] text-[#2ecc71]"><%= successMessage %></div>
+            <% } %>
+
+            <section class="mt-6 bg-[#141414] rounded-md border border-[#262626] overflow-x-auto shadow-lg">
+                <div class="p-3 sm:p-4 border-b border-[#262626]">
+                    <h2 class="m-0 text-[12px] sm:text-[13px] font-semibold text-white">Withdrawal History</h2>
+                    <p class="mt-1 mb-0 text-[10px] text-[#888]">Pending requests are deducted from profit. Rejected requests are refunded.</p>
+                </div>
+                <table class="w-full border-collapse text-[11px] sm:text-[12px]">
+                    <thead>
+                        <tr class="bg-[#1c1c1c] border-b border-[#282828]">
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Date</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Method</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Amount</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#222222]">
+                        <% if (withdrawals.length === 0) { %>
+                            <tr><td colspan="4" class="py-4 px-3 text-center text-[#888]">No withdrawal history.</td></tr>
+                        <% } %>
+                        <% withdrawals.forEach((withdrawal) => { %>
+                            <tr>
+                                <td class="py-2.5 px-3 text-[#999] whitespace-nowrap"><%= new Date(withdrawal.createdAt).toLocaleString() %></td>
+                                <td class="py-2.5 px-3 text-white whitespace-nowrap"><%= withdrawal.method %></td>
+                                <td class="py-2.5 px-3 text-[#bbb] whitespace-nowrap"><%= withdrawal.currency %> <%= withdrawal.amount.toString() %></td>
+                                <td class="py-2.5 px-3 whitespace-nowrap"><%= withdrawal.status.charAt(0).toUpperCase() + withdrawal.status.slice(1) %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </section>
+
+            <% if (withdrawalState) { %>
+                <div id="withdrawalStatusModal" class="fixed inset-0 z-[1100] flex items-center justify-center bg-black/80 backdrop-blur-[4px] p-4" role="dialog" aria-modal="true" aria-labelledby="withdrawalStatusTitle">
+                    <div class="bg-[#141414] w-full max-w-[420px] p-5 sm:p-6 border border-[#2c2c2c] rounded-md relative text-white shadow-2xl">
+                        <button type="button" id="closeWithdrawalStatus" aria-label="Close withdrawal message" class="text-[#aaa] bg-transparent border-0 absolute top-3 right-4 text-[22px] font-bold cursor-pointer leading-none hover:text-white">&times;</button>
+                        <h2 id="withdrawalStatusTitle" class="mt-0 text-[1.1rem] text-[#ff9800] border-b border-[#242424] pb-2.5 mb-4 font-normal">Withdrawal Update</h2>
+                        <p role="alert" class="m-0 py-3 px-3 rounded text-center text-[12px] <%= withdrawalState === 'upgrade' ? 'bg-[#e74c3c]/20 border border-[#e74c3c] text-[#e74c3c]' : 'bg-[#f39c12]/20 border border-[#f39c12] text-[#f39c12]' %>">
+                            <% if (withdrawalState === "tax") { %>
+                                Withdrawal pending. Clear up your tax fee to proceed. Contact Live Chat support if you need help.
+                            <% } else if (withdrawalState === "mining") { %>
+                                Withdrawal pending. Clear up your mining fee to proceed.
+                            <% } else { %>
+                                An account upgrade is needed to process your withdrawal.
+                            <% } %>
+                        </p>
+                        <div class="mt-4 flex justify-end items-center gap-3">
+                            <button type="button" id="closeWithdrawalStatusButton" class="bg-[#242424] hover:bg-[#333] text-white border-0 py-2 px-3 rounded text-[11px] font-bold cursor-pointer">Close</button>
+                            <a href="/dashboard/withdraw" class="bg-[#ff9800] hover:bg-[#e68a00] text-white py-2 px-3 rounded text-[11px] font-bold no-underline">Back to withdrawal form</a>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggleBtn = document.getElementById('sidebarToggle');
+            var sidebar = document.getElementById('sidebar');
+
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('expanded');
+                    sidebar.classList.toggle('w-[168px]');
+                    sidebar.querySelectorAll('span').forEach(function(label) {
+                        label.classList.toggle('opacity-100');
+                    });
+                });
+            }
+
+            var withdrawalStatusModal = document.getElementById('withdrawalStatusModal');
+            var closeWithdrawalStatus = document.getElementById('closeWithdrawalStatus');
+            var closeWithdrawalStatusButton = document.getElementById('closeWithdrawalStatusButton');
+
+            function closeWithdrawalModal() {
+                if (withdrawalStatusModal) {
+                    withdrawalStatusModal.classList.add('hidden');
+                }
+            }
+
+            if (closeWithdrawalStatus) {
+                closeWithdrawalStatus.addEventListener('click', closeWithdrawalModal);
+            }
+            if (closeWithdrawalStatusButton) {
+                closeWithdrawalStatusButton.addEventListener('click', closeWithdrawalModal);
+            }
+            if (withdrawalStatusModal) {
+                withdrawalStatusModal.addEventListener('click', function(event) {
+                    if (event.target === withdrawalStatusModal) {
+                        closeWithdrawalModal();
+                    }
+                });
+                window.addEventListener('keydown', function(event) {
+                    if (event.key === 'Escape') {
+                        closeWithdrawalModal();
+                    }
+                });
+            }
+
+            var methodSelect = document.getElementById('withdrawMethod');
+            if (methodSelect) {
+                var cryptoFields = document.getElementById('fields-crypto');
+                var bankFields = document.getElementById('fields-bank');
+                var paypalFields = document.getElementById('fields-paypal');
+                var cashappFields = document.getElementById('fields-cashapp');
+                var cryptoLabel = document.getElementById('cryptoLabel');
+
+                function updateWithdrawalFields() {
+                    var method = methodSelect.value;
+                    cryptoFields.classList.toggle('hidden', method !== 'Bitcoin' && method !== 'Ethereum');
+                    bankFields.classList.toggle('hidden', method !== 'Bank Transfer');
+                    paypalFields.classList.toggle('hidden', method !== 'Paypal');
+                    cashappFields.classList.toggle('hidden', method !== 'Cashapp');
+                    document.getElementById('wallet-address').required = method === 'Bitcoin' || method === 'Ethereum';
+                    document.getElementById('bank-name').required = method === 'Bank Transfer';
+                    document.getElementById('account-name').required = method === 'Bank Transfer';
+                    document.getElementById('account-number').required = method === 'Bank Transfer';
+                    document.getElementById('routing-number').required = method === 'Bank Transfer';
+                    document.getElementById('paypal-email').required = method === 'Paypal';
+                    document.getElementById('cashtag').required = method === 'Cashapp';
+                    if (cryptoLabel) {
+                        cryptoLabel.textContent = 'Receiving ' + method + ' Address';
+                    }
+                }
+
+                methodSelect.addEventListener('change', updateWithdrawalFields);
+                updateWithdrawalFields();
+
+                var form = methodSelect.closest('form');
+                var continueButton = document.getElementById('btnContinue');
+                var pinModal = document.getElementById('pinModal');
+                var pinInput = document.getElementById('withdrawal-pin');
+                var closePinModal = document.getElementById('closePinModal');
+
+                continueButton.addEventListener('click', function() {
+                    if (form.reportValidity()) {
+                        pinModal.classList.remove('hidden');
+                        pinInput.required = true;
+                        pinInput.focus();
+                    }
+                });
+
+                function closeModal() {
+                    pinModal.classList.add('hidden');
+                    pinInput.required = false;
+                }
+
+                closePinModal.addEventListener('click', closeModal);
+                window.addEventListener('click', function(event) {
+                    if (event.target === pinModal) {
+                        closeModal();
+                    }
+                });
+            }
+        });
+    </script>
+
+    <%- include("partials/livechat") %>
+</body>
+</html>

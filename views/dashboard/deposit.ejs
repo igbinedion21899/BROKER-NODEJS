@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit - <%= siteName %></title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Themify Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+</head>
+<body class="m-0 font-sans bg-[#0a0a0a] text-white flex h-screen overflow-hidden text-[12px]">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-[34px] bg-[#141414] flex flex-col h-screen border-r border-[#242424] transition-[width] duration-300 ease-in-out whitespace-nowrap z-[100] shrink-0">
+        <ul class="list-none p-0 mt-[32px] mb-0">
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center fa fa-broadcast-tower"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Trade Center</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/deposit" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center fa fa-dollar-sign"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Fund Account</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/withdraw" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center far fa-credit-card"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Place Withdraw</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/verification" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center fa fa-id-card"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">ID Verification</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/password" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center ti-lock"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Update Password</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/profile" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center ti-user"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Profile</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/logout" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center ti-close"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Log Out</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden min-w-0 w-full">
+        <!-- Navbar -->
+        <nav class="bg-[#181818] h-[32px] flex justify-start gap-2.5 items-center px-2.5 border-b border-[#252525] shrink-0">
+            <button id="sidebarToggle" type="button" class="bg-transparent border-0 text-[#d4d4d4] text-[0.82rem] cursor-pointer p-0 hover:text-white">
+                <i class="fa fa-bars"></i>
+            </button>
+            <%- include("../partials/site-brand", {
+                brandClass: "inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase text-white no-underline",
+                logoClass: "h-5 w-5 object-contain",
+                iconContainerClass: "h-5 w-5 rounded bg-[#141414] border border-[#282828] flex items-center justify-center",
+                iconClass: "fa fa-broadcast-tower text-[#ff9800] text-[9px]",
+                brandTextClass: "max-w-[120px] truncate"
+            }) %>
+            <div class="ml-auto flex items-center gap-2.5">
+                <a href="#" class="text-[#8e8e8e] text-[0.78rem] no-underline hover:text-white">
+                    <i class="fa fa-envelope"></i>
+                </a>
+                <div class="text-[#cfcfcf] text-[11px] cursor-pointer flex items-center gap-1 hover:text-white">
+                    <span>Hi, <%= user.firstname %></span>
+                    <i class="fa fa-chevron-down text-[8.5px] text-[#8e8e8e]"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 bg-[#0c0c0c] w-full min-w-0">
+            <div class="mb-5 pb-3 border-b border-[#242424]">
+                <h1 class="m-0 mb-1 text-[1.15rem] sm:text-[1.3rem] font-normal text-[#ff9800]">Fund Account</h1>
+                <p class="m-0 text-[#888] text-[11px] sm:text-[12px]">Select your preferred deposit method from the options below.</p>
+            </div>
+
+            <% if (errorMessage || successMessage) { %>
+                <div role="alert" class="<%= errorMessage ? 'py-2.5 px-3 rounded mb-4 text-center text-[11px] bg-[#e74c3c]/20 border border-[#e74c3c] text-[#e74c3c]' : 'py-2.5 px-3 rounded mb-4 text-center text-[11px] bg-[#2ecc71]/20 border border-[#2ecc71] text-[#2ecc71]' %>"><%= errorMessage || successMessage %></div>
+            <% } %>
+
+            <%
+                const methodIcons = {
+                    bitcoin: "fab fa-bitcoin text-[#f7931a]",
+                    ethereum: "fab fa-ethereum text-[#627eea]",
+                    cashapp: "fas fa-dollar-sign text-[#00d632]",
+                    zelle: "fas fa-university text-[#7413dc]",
+                    paypal: "fab fa-paypal text-[#00457c]"
+                };
+            %>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <% if (depositMethods.length === 0) { %>
+                    <p class="text-[#888] text-[11px] sm:text-[12px]">No deposit methods are currently available.</p>
+                <% } %>
+                <% depositMethods.forEach((method) => { %>
+                    <div class="bg-[#141414] border border-[#262626] rounded-md py-6 px-4 flex flex-col items-center text-center transition-all duration-200 relative overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:border-[#444]">
+                        <% if (method.key === "bitcoin") { %>
+                            <div class="absolute top-3 -right-7 bg-[#2ecc71] text-white text-[9px] font-bold py-0.5 px-7 rotate-45 tracking-[0.8px] uppercase shadow">Recommended</div>
+                        <% } %>
+                        <i class="text-[2.2rem] mb-3 <%= methodIcons[method.key] %>"></i>
+                        <div class="text-[1rem] font-semibold mb-4 tracking-[0.4px] text-white"><%= method.name %></div>
+                        <button
+                            type="button"
+                            data-method-key="<%= method.key %>"
+                            data-method-name="<%= method.name %>"
+                            data-detail-label="<%= method.detailLabel %>"
+                            data-detail-value="<%= method.detailValue %>"
+                            class="btn-deposit bg-[#ff9800] text-white border-0 py-2 px-4 rounded text-[11px] font-bold cursor-pointer transition-colors duration-200 w-full uppercase tracking-[0.8px] hover:bg-[#e68a00]">Deposit</button>
+                    </div>
+                <% }) %>
+            </div>
+
+            <section class="mt-6 bg-[#141414] rounded-md border border-[#262626] overflow-x-auto shadow-lg">
+                <div class="p-3 sm:p-4 border-b border-[#262626]">
+                    <h2 class="m-0 text-[12px] sm:text-[13px] font-semibold text-white">Deposit History</h2>
+                </div>
+                <table class="w-full border-collapse text-[11px] sm:text-[12px]">
+                    <thead>
+                        <tr class="bg-[#1c1c1c] border-b border-[#282828]">
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Date</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Method</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Amount</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Status</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#222222]">
+                        <% if (deposits.length === 0) { %>
+                            <tr><td colspan="5" class="py-4 px-3 text-center text-[#888]">No deposit history.</td></tr>
+                        <% } %>
+                        <% deposits.forEach((deposit) => { %>
+                            <tr>
+                                <td class="py-2.5 px-3 text-[#999] whitespace-nowrap"><%= new Date(deposit.createdAt).toLocaleString() %></td>
+                                <td class="py-2.5 px-3 text-white whitespace-nowrap"><%= deposit.methodName %></td>
+                                <td class="py-2.5 px-3 text-[#bbb] whitespace-nowrap"><%= deposit.currency %> <%= deposit.amount.toString() %></td>
+                                <td class="py-2.5 px-3 whitespace-nowrap"><%= deposit.status.charAt(0).toUpperCase() + deposit.status.slice(1) %></td>
+                                <td class="py-2.5 px-3 whitespace-nowrap"><a href="/dashboard/deposits/<%= deposit.id %>/receipt" target="_blank" rel="noopener" class="text-[#ff9800] no-underline hover:text-white">View receipt</a></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div id="depositModal" class="hidden fixed inset-0 z-[1000] overflow-auto bg-black/80 backdrop-blur-[4px]" role="dialog" aria-modal="true" aria-labelledby="modalMethodName">
+        <div class="bg-[#141414] my-[8vh] mx-auto p-5 sm:p-6 border border-[#2c2c2c] rounded-md w-[92%] max-w-[440px] relative text-white shadow-2xl">
+            <button type="button" id="closeModalBtn" aria-label="Close modal" class="text-[#aaa] bg-transparent border-0 absolute top-4 right-4 text-[22px] font-bold cursor-pointer transition-colors duration-200 leading-none hover:text-white">&times;</button>
+            <h2 class="mt-0 text-[1.15rem] text-[#ff9800] border-b border-[#242424] pb-2.5 mb-4 font-normal"><span id="modalMethodName">Bitcoin</span> Deposit</h2>
+
+            <p id="modalInstructionText" class="text-[11px] sm:text-[12px] text-[#ddd] m-0">All <strong class="text-[#ff9800]">Bitcoin</strong> payments should be sent to the address below:</p>
+
+            <div id="walletAddress" class="bg-[#050505] border border-dashed border-[#444] py-3 px-2.5 text-center font-mono text-[11px] text-[#ff9800] my-3.5 break-all rounded select-all"></div>
+
+            <form action="/dashboard/deposit" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="methodKey" id="inputMethod" value="bitcoin">
+
+                <div class="mb-3.5">
+                    <label class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px] font-medium">Amount Paid (<%= user.currency %>)</label>
+                    <input type="number" min="0.01" step="0.01" name="amount" placeholder="0.00" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#ff9800] focus:outline-none">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px] font-medium">Click Here : Upload Payment Deposit Receipt</label>
+                    <input type="file" name="receipt" accept="image/jpeg,image/png,image/webp" required class="w-full py-1.5 px-2.5 border border-[#2c2c2c] bg-[#050505] text-[#888] rounded text-[11px] file:bg-[#242424] file:text-white file:border-0 file:py-1 file:px-2.5 file:rounded file:cursor-pointer file:mr-2.5 hover:file:bg-[#333]">
+                </div>
+
+                <button type="submit" class="bg-[#2ecc71] text-white py-2.5 px-4 w-full border-0 rounded text-[11px] sm:text-[12px] font-bold cursor-pointer transition-all duration-200 mt-1 hover:bg-[#27ae60] hover:-translate-y-px">Submit Payment</button>
+            </form>
+
+            <div class="text-[10px] text-[#888] mt-5 text-center leading-relaxed border-t border-[#242424] pt-3.5">
+                Your deposit will be added to your balance after an admin reviews and accepts it.<br><br>
+                For more information contact us immediately through our official email address support.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar Toggle
+            var toggleBtn = document.getElementById('sidebarToggle');
+            var sidebar = document.getElementById('sidebar');
+
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('expanded');
+                    sidebar.classList.toggle('w-[168px]');
+                    sidebar.querySelectorAll('span').forEach(function(label) {
+                        label.classList.toggle('opacity-100');
+                    });
+                });
+            }
+
+            // Modal Logic
+            var modal = document.getElementById('depositModal');
+            var closeBtn = document.getElementById('closeModalBtn');
+            var depositBtns = document.querySelectorAll('.btn-deposit');
+
+            var modalMethodName = document.getElementById('modalMethodName');
+            var modalInstructionText = document.getElementById('modalInstructionText');
+            var inputMethod = document.getElementById('inputMethod');
+            var walletAddress = document.getElementById('walletAddress');
+
+            function openDepositModal(method) {
+                modalMethodName.textContent = method.name;
+                inputMethod.value = method.key;
+                modalInstructionText.textContent = 'All ' + method.name + ' payments should be sent to the ' + method.detailLabel + ' below:';
+                walletAddress.textContent = method.detailValue;
+
+                modal.classList.remove('hidden');
+            }
+
+            function closeDepositModal() {
+                modal.classList.add('hidden');
+            }
+
+            depositBtns.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openDepositModal({
+                        key: this.getAttribute('data-method-key'),
+                        name: this.getAttribute('data-method-name'),
+                        detailLabel: this.getAttribute('data-detail-label'),
+                        detailValue: this.getAttribute('data-detail-value')
+                    });
+                });
+            });
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeDepositModal);
+            }
+
+            modal.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    closeDepositModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeDepositModal();
+                }
+            });
+        });
+    </script>
+
+    <%- include("partials/livechat") %>
+</body>
+</html>

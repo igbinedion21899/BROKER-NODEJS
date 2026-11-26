@@ -1,0 +1,28 @@
+<%
+    const resolvedBrandClass =
+        typeof brandClass === "undefined"
+            ? "inline-flex items-center gap-2 font-semibold tracking-wider text-sm uppercase text-white no-underline"
+            : brandClass;
+    const resolvedLogoClass =
+        typeof logoClass === "undefined" ? "h-6 w-6 object-contain" : logoClass;
+    const resolvedIconContainerClass =
+        typeof iconContainerClass === "undefined"
+            ? "h-6 w-6 rounded bg-[#141414] border border-[#282828] flex items-center justify-center"
+            : iconContainerClass;
+    const resolvedIconClass =
+        typeof iconClass === "undefined"
+            ? "fa fa-broadcast-tower text-[#ff9800] text-[10px]"
+            : iconClass;
+    const resolvedTextClass =
+        typeof brandTextClass === "undefined" ? "truncate" : brandTextClass;
+%>
+<a href="/" class="<%= resolvedBrandClass %>" aria-label="<%= siteName %> home">
+    <% if (siteLogoUrl) { %>
+        <img src="<%= siteLogoUrl %>" alt="" class="<%= resolvedLogoClass %>">
+    <% } else { %>
+        <span class="<%= resolvedIconContainerClass %>" aria-hidden="true">
+            <i class="<%= resolvedIconClass %>"></i>
+        </span>
+    <% } %>
+    <span class="<%= resolvedTextClass %>"><%= siteName %></span>
+</a>

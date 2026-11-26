@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Verifications - <%= siteName %> Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+</head>
+<body class="m-0 font-sans bg-[#0a0a0a] text-white flex h-screen overflow-hidden text-[12px]">
+    <aside id="sidebar" class="w-[34px] bg-[#141414] flex flex-col h-screen border-r border-[#242424] transition-[width] duration-300 ease-in-out whitespace-nowrap z-[100] shrink-0">
+        <ul class="list-none p-0 mt-[32px] mb-0">
+            <li class="border-b border-[#1f1f1f]"><a href="/admin/" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e74c3c] min-w-[34px] text-center fa fa-tachometer-alt"></i><span class="opacity-0 text-[11px]">Dashboard</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/admin/users" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e74c3c] min-w-[34px] text-center fa fa-users"></i><span class="opacity-0 text-[11px]">Users</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/admin/deposits" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e74c3c] min-w-[34px] text-center fa fa-arrow-down"></i><span class="opacity-0 text-[11px]">Deposits</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/admin/withdrawals" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e74c3c] min-w-[34px] text-center fa fa-arrow-up"></i><span class="opacity-0 text-[11px]">Withdrawals</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/admin/verification" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e74c3c] min-w-[34px] text-center fa fa-id-card"></i><span class="opacity-0 text-[11px]">ID Verifications</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/admin/settings" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e74c3c] min-w-[34px] text-center fa fa-cog"></i><span class="opacity-0 text-[11px]">Settings</span></a></li>
+            <li class="border-b border-[#1f1f1f]"><a href="/admin/logout" class="flex items-center py-2 px-0 text-[#d4d4d4] no-underline hover:bg-[#1f1f1f] overflow-hidden"><i class="text-[#e74c3c] min-w-[34px] text-center ti-close"></i><span class="opacity-0 text-[11px]">Log Out</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden min-w-0 w-full">
+        <nav class="bg-[#181818] h-[32px] flex justify-start gap-2.5 items-center px-2.5 border-b border-[#252525] shrink-0">
+            <button id="sidebarToggle" type="button" class="bg-transparent border-0 text-[#d4d4d4] text-[0.82rem] cursor-pointer p-0 hover:text-[#e74c3c]">
+                <i class="fa fa-bars"></i>
+            </button>
+            <%- include("../partials/site-brand", {
+                brandClass: "inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase text-white no-underline",
+                logoClass: "h-5 w-5 object-contain",
+                iconContainerClass: "h-5 w-5 rounded bg-[#141414] border border-[#282828] flex items-center justify-center",
+                iconClass: "fa fa-broadcast-tower text-[#ff9800] text-[9px]",
+                brandTextClass: "max-w-[120px] truncate"
+            }) %>
+            <div class="ml-auto text-[#e74c3c] text-[11px] font-bold flex items-center gap-1">
+                <span>Welcome, <%= admin.email %></span>
+                <i class="fa fa-shield-alt text-[9px]"></i>
+            </div>
+        </nav>
+
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 bg-[#0c0c0c] w-full min-w-0">
+            <div class="mb-4 pb-3 border-b border-[#242424]">
+                <h1 class="m-0 text-[1.15rem] sm:text-[1.3rem] font-normal text-[#e74c3c]">ID Verification Applications</h1>
+            </div>
+
+            <% if (successMessage) { %>
+                <div role="status" class="py-2.5 px-3 rounded mb-4 text-center text-[11px] bg-[#2ecc71]/20 border border-[#2ecc71] text-[#2ecc71]"><%= successMessage %></div>
+            <% } %>
+
+            <section class="bg-[#141414] rounded-md border border-[#262626] overflow-x-auto shadow-lg">
+                <table class="w-full border-collapse text-[11px] sm:text-[12px]">
+                    <thead>
+                        <tr class="bg-[#1c1c1c] border-b border-[#282828]">
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">User</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Document</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Submitted</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Status</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Files</th>
+                            <th class="py-2.5 px-3 text-left text-[#999] uppercase text-[10px] tracking-[0.8px] font-semibold">Review</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#222222]">
+                        <% if (verifications.length === 0) { %>
+                            <tr><td colspan="6" class="py-4 px-3 text-center text-[#888]">No verification applications yet.</td></tr>
+                        <% } %>
+                        <% verifications.forEach((verification) => { %>
+                            <tr>
+                                <td class="py-2.5 px-3 text-white">
+                                    <%= verification.userId ? `${verification.userId.firstname} ${verification.userId.surname}` : "Deleted user" %>
+                                    <% if (verification.userId) { %>
+                                        <br><span class="text-[#888]"><%= verification.userId.email %></span>
+                                    <% } %>
+                                </td>
+                                <td class="py-2.5 px-3 text-[#bbb]"><%= verification.documentType %></td>
+                                <td class="py-2.5 px-3 text-[#999] whitespace-nowrap"><%= new Date(verification.submittedAt).toLocaleString() %></td>
+                                <td class="py-2.5 px-3">
+                                    <span class="<%= verification.status === 'pending' ? 'text-[#f1c40f]' : verification.status === 'accepted' ? 'text-[#2ecc71]' : 'text-[#e74c3c]' %> font-semibold"><%= verification.status.charAt(0).toUpperCase() + verification.status.slice(1) %></span>
+                                </td>
+                                <td class="py-2.5 px-3 whitespace-nowrap">
+                                    <a href="/admin/verification/<%= verification.id %>/front" target="_blank" rel="noopener" class="text-[#3498db] no-underline hover:text-white">Front</a>
+                                    <a href="/admin/verification/<%= verification.id %>/back" target="_blank" rel="noopener" class="ml-2 text-[#3498db] no-underline hover:text-white">Back</a>
+                                </td>
+                                <td class="py-2.5 px-3 whitespace-nowrap">
+                                    <% if (verification.status === "pending") { %>
+                                        <form action="/admin/verification/<%= verification.id %>/review" method="post" class="inline">
+                                            <input type="hidden" name="decision" value="accepted">
+                                            <button type="submit" class="bg-[#2ecc71] text-white border-0 rounded px-2.5 py-1 cursor-pointer hover:bg-[#27ae60]">Accept</button>
+                                        </form>
+                                        <form action="/admin/verification/<%= verification.id %>/review" method="post" class="inline ml-1">
+                                            <input type="hidden" name="decision" value="declined">
+                                            <button type="submit" class="bg-[#e74c3c] text-white border-0 rounded px-2.5 py-1 cursor-pointer hover:bg-[#c0392b]">Decline</button>
+                                        </form>
+                                    <% } else { %>
+                                        <span class="text-[#777]"><%= verification.reviewedBy ? `Reviewed by ${verification.reviewedBy}` : "Reviewed" %></span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggleBtn = document.getElementById('sidebarToggle');
+            var sidebar = document.getElementById('sidebar');
+
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('expanded');
+                    sidebar.classList.toggle('w-[168px]');
+                    sidebar.querySelectorAll('span').forEach(function(label) {
+                        label.classList.toggle('opacity-100');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

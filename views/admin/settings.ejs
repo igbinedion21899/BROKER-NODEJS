@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - <%= siteName %> Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Themify Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+</head>
+<body class="m-0 font-sans bg-[#0a0a0a] text-white flex h-screen overflow-hidden text-[12px]">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-[34px] bg-[#141414] flex flex-col h-screen border-r border-[#242424] transition-[width] duration-300 ease-in-out whitespace-nowrap z-[100] shrink-0">
+        <ul class="list-none p-0 mt-[32px] mb-0">
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/admin/" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] hover:border-l-2 hover:border-l-[#e74c3c] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e74c3c] min-w-[34px] text-center fa fa-tachometer-alt"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Dashboard</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/admin/users" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] hover:border-l-2 hover:border-l-[#e74c3c] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e74c3c] min-w-[34px] text-center fa fa-users"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Users</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/admin/deposits" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] hover:border-l-2 hover:border-l-[#e74c3c] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e74c3c] min-w-[34px] text-center fa fa-arrow-down"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Deposits</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/admin/withdrawals" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] hover:border-l-2 hover:border-l-[#e74c3c] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e74c3c] min-w-[34px] text-center fa fa-arrow-up"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Withdrawals</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/admin/verification" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] hover:border-l-2 hover:border-l-[#e74c3c] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e74c3c] min-w-[34px] text-center fa fa-id-card"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">ID Verifications</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/admin/settings" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] hover:border-l-2 hover:border-l-[#e74c3c] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e74c3c] min-w-[34px] text-center fa fa-cog"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Settings</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/admin/logout" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] hover:border-l-2 hover:border-l-[#e74c3c] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e74c3c] min-w-[34px] text-center ti-close"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Log Out</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden min-w-0 w-full">
+        <!-- Navbar -->
+        <nav class="bg-[#181818] h-[32px] flex justify-start gap-2.5 items-center px-2.5 border-b border-[#252525] shrink-0">
+            <button id="sidebarToggle" type="button" class="bg-transparent border-0 text-[#d4d4d4] text-[0.82rem] cursor-pointer p-0 hover:text-[#e74c3c]">
+                <i class="fa fa-bars"></i>
+            </button>
+            <%- include("../partials/site-brand", {
+                brandClass: "inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase text-white no-underline",
+                logoClass: "h-5 w-5 object-contain",
+                iconContainerClass: "h-5 w-5 rounded bg-[#141414] border border-[#282828] flex items-center justify-center",
+                iconClass: "fa fa-broadcast-tower text-[#ff9800] text-[9px]",
+                brandTextClass: "max-w-[120px] truncate"
+            }) %>
+            <div class="ml-auto flex items-center gap-2.5">
+                <div class="text-[#e74c3c] text-[11px] font-bold flex items-center gap-1">
+                    <span>Welcome, <%= admin.email %></span>
+                    <i class="fa fa-shield-alt text-[9px]"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 bg-[#0c0c0c] w-full min-w-0">
+            <div class="mb-4 pb-3 border-b border-[#242424] flex justify-between items-center">
+                <h1 class="m-0 text-[1.15rem] sm:text-[1.3rem] font-normal text-[#e74c3c]">Site Settings</h1>
+            </div>
+
+            <div class="max-w-[900px] mx-auto">
+                <div id="status-alert" role="alert" class="<%= errorMessage ? 'py-2.5 px-3 rounded mb-4 text-center text-[11px] bg-[#e74c3c]/20 border border-[#e74c3c] text-[#e74c3c]' : successMessage ? 'py-2.5 px-3 rounded mb-4 text-center text-[11px] bg-[#2ecc71]/20 border border-[#2ecc71] text-[#2ecc71]' : 'hidden' %>"><%= errorMessage || successMessage || '' %></div>
+
+                <form action="/admin/settings" method="post" enctype="multipart/form-data" class="space-y-4">
+                    <section class="bg-[#141414] p-3.5 sm:p-5 rounded-md border border-[#262626] shadow-lg">
+                        <h2 class="m-0 mb-4 text-[13px] font-semibold text-white">Site Branding</h2>
+                        <div class="mb-4">
+                            <label for="siteName" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Site Name</label>
+                            <input type="text" name="siteName" id="siteName" value="<%= siteName %>" maxlength="80" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#e74c3c] focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label for="siteLogo" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Logo Image</label>
+                            <input type="file" name="siteLogo" id="siteLogo" accept="image/png,image/jpeg,image/webp" class="w-full py-1.5 px-2.5 border border-[#2c2c2c] bg-[#050505] text-[#888] rounded text-[11px] file:bg-[#242424] file:text-white file:border-0 file:py-1 file:px-2.5 file:rounded file:cursor-pointer file:mr-2.5 hover:file:bg-[#333]">
+                            <p class="mt-1 text-[#888] text-[10px]">PNG, JPEG, or WebP; maximum 2 MB.</p>
+                        </div>
+                        <% if (hasSiteLogo) { %>
+                            <div class="mt-4 flex items-center gap-3">
+                                <img src="/site-logo" alt="<%= siteName %> logo" class="max-h-16 max-w-40 object-contain bg-[#050505] p-2 rounded border border-[#2c2c2c]">
+                                <label class="flex items-center gap-2 text-[#bbb] text-[11px]">
+                                    <input type="checkbox" name="removeSiteLogo" value="yes" class="accent-[#e74c3c]">
+                                    Remove current logo
+                                </label>
+                            </div>
+                        <% } %>
+                    </section>
+                    <% depositMethods.forEach((method) => { %>
+                        <section class="bg-[#141414] p-3.5 sm:p-5 rounded-md border border-[#262626] shadow-lg">
+                            <h2 class="m-0 mb-4 text-[13px] font-semibold text-white"><%= method.name %></h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="<%= method.key %>_name" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Method Name</label>
+                                    <input type="text" name="<%= method.key %>_name" id="<%= method.key %>_name" value="<%= method.name %>" maxlength="50" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#e74c3c] focus:outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <label for="<%= method.key %>_enabled" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Enabled</label>
+                                    <select name="<%= method.key %>_enabled" id="<%= method.key %>_enabled" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#e74c3c] focus:outline-none transition-colors">
+                                        <option value="yes" <%= method.enabledChoice === "yes" ? "selected" : "" %>>Yes</option>
+                                        <option value="no" <%= method.enabledChoice === "no" ? "selected" : "" %>>No</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="<%= method.key %>_label" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Payment Detail Label</label>
+                                    <input type="text" name="<%= method.key %>_label" id="<%= method.key %>_label" value="<%= method.detailLabel %>" maxlength="30" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#e74c3c] focus:outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <label for="<%= method.key %>_value" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Payment Destination / Detail</label>
+                                    <input type="text" name="<%= method.key %>_value" id="<%= method.key %>_value" value="<%= method.detailValue %>" maxlength="255" required class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] sm:text-[12px] focus:border-[#e74c3c] focus:outline-none transition-colors">
+                                </div>
+                            </div>
+                        </section>
+                    <% }) %>
+                    <section class="bg-[#141414] p-3.5 sm:p-5 rounded-md border border-[#262626] shadow-lg">
+                        <h2 class="m-0 mb-2 text-[13px] font-semibold text-white">Live Chat Script</h2>
+                        <p class="m-0 mb-3 text-[#888] text-[11px]">Paste the complete Smartsupp script. It will run on every dashboard page. Only paste code from a source you trust.</p>
+                        <label for="livechatScript" class="block mb-1 text-[#bbb] text-[11px] sm:text-[12px]">Smartsupp script</label>
+                        <textarea name="livechatScript" id="livechatScript" rows="8" maxlength="3000" spellcheck="false" class="w-full py-2 px-3 border border-[#2c2c2c] bg-[#050505] text-white rounded text-[11px] font-mono focus:border-[#e74c3c] focus:outline-none transition-colors"><%= livechatScript %></textarea>
+                    </section>
+                    <button type="submit" class="bg-[#e74c3c] hover:bg-[#c0392b] text-white border-0 py-2.5 px-4 rounded text-[11px] sm:text-[12px] font-bold cursor-pointer transition-all duration-200 w-full uppercase tracking-[0.8px] hover:-translate-y-px inline-flex items-center justify-center gap-2">
+                        <i class="fa fa-save text-[11px]"></i>
+                        <span>Save Settings</span>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggleBtn = document.getElementById('sidebarToggle');
+            var sidebar = document.getElementById('sidebar');
+
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('expanded');
+                    sidebar.classList.toggle('w-[168px]');
+                    sidebar.querySelectorAll('span').forEach(function(label) {
+                        label.classList.toggle('opacity-100');
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

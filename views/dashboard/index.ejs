@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - <%= siteName %></title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Themify Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+</head>
+<body class="m-0 font-sans bg-[#0a0a0a] text-white flex h-screen overflow-hidden text-[12px]">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-[34px] bg-[#141414] flex flex-col h-screen border-r border-[#242424] transition-[width] duration-300 ease-in-out whitespace-nowrap z-[100] shrink-0">
+        <ul class="list-none p-0 mt-[32px] mb-0">
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center fa fa-broadcast-tower"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Trade Center</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/deposit" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center fa fa-dollar-sign"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Fund Account</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/withdraw" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center far fa-credit-card"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Place Withdraw</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/verification" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center fa fa-id-card"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">ID Verification</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/password" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center ti-lock"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Update Password</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/profile" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center ti-user"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Profile</span>
+                </a>
+            </li>
+            <li class="border-b border-[#1f1f1f]">
+                <a href="/dashboard/logout" class="flex justify-start items-center py-2 px-0 text-[#d4d4d4] no-underline transition-colors duration-200 hover:bg-[#1f1f1f] overflow-hidden">
+                    <i class="text-[0.8rem] text-[#e67e22] min-w-[34px] text-center ti-close"></i>
+                    <span class="opacity-0 transition-opacity duration-300 ease-in-out text-[11px]">Log Out</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden min-w-0 w-full">
+        <!-- Navbar -->
+        <nav class="bg-[#181818] h-[32px] flex justify-start gap-2.5 items-center px-2.5 border-b border-[#252525] shrink-0">
+            <button id="sidebarToggle" type="button" class="bg-transparent border-0 text-[#d4d4d4] text-[0.82rem] cursor-pointer p-0 hover:text-white">
+                <i class="fa fa-bars"></i>
+            </button>
+            <%- include("../partials/site-brand", {
+                brandClass: "inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase text-white no-underline",
+                logoClass: "h-5 w-5 object-contain",
+                iconContainerClass: "h-5 w-5 rounded bg-[#141414] border border-[#282828] flex items-center justify-center",
+                iconClass: "fa fa-broadcast-tower text-[#ff9800] text-[9px]",
+                brandTextClass: "max-w-[120px] truncate"
+            }) %>
+            <div class="ml-auto flex items-center gap-2.5">
+                <a href="#" class="text-[#8e8e8e] text-[0.78rem] no-underline hover:text-white">
+                    <i class="fa fa-envelope"></i>
+                </a>
+                <div class="text-[#cfcfcf] text-[11px] cursor-pointer flex items-center gap-1 hover:text-white">
+                    <span>Hi, <%= user.firstname %></span>
+                    <i class="fa fa-chevron-down text-[8.5px] text-[#8e8e8e]"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto overflow-x-hidden pb-12 bg-[#0c0c0c] w-full min-w-0">
+
+            <!-- TradingView Ticker Tape -->
+            <div class="px-2 pt-2 sm:px-2.5 sm:pt-2 w-full max-w-full overflow-hidden">
+                <div class="w-full min-w-0 h-[52px] sm:h-[48px] border border-[#222222] bg-[#111111] overflow-hidden relative">
+                    <!-- TradingView Widget BEGIN -->
+                    <div class="tradingview-widget-container w-full h-full block">
+                        <div class="tradingview-widget-container__widget w-full h-full"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+                        {
+                            "symbols": [
+                                { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500 Index" },
+                                { "proName": "FOREXCOM:NSXUSD", "title": "US 100 Cash CFDs" },
+                                { "proName": "FX_IDC:EURUSD", "title": "EUR to USD" },
+                                { "proName": "BITSTAMP:BTCUSD", "title": "Bitcoin" },
+                                { "proName": "BITSTAMP:ETHUSD", "title": "Ethereum" }
+                            ],
+                            "showSymbolLogo": true,
+                            "isTransparent": true,
+                            "displayMode": "compact",
+                            "colorTheme": "dark",
+                            "locale": "en"
+                        }
+                        </script>
+                    </div>
+                    <!-- TradingView Widget END -->
+                </div>
+            </div>
+
+            <!-- Dashboard Stats Cards -->
+            <div class="flex flex-col gap-1.5 px-2 pt-2 pb-1.5 sm:px-2.5 sm:pt-2.5">
+                <div class="bg-[#050505] border border-[#2c2c2c] border-l-[3.5px] border-l-[#ff9800] px-2.5 py-1.5 flex justify-between items-center">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-[8.5px] font-bold uppercase tracking-[0.5px] text-[#ff9800]">AVAILABLE EARNINGS</span>
+                        <span class="text-[0.9rem] sm:text-[0.96rem] font-normal text-white leading-tight"><%= user.currency %> : <%= user.profit ? user.profit.toString() : "0" %></span>
+                    </div>
+                    <i class="text-[0.9rem] text-[#f0f0f0] fa fa-dollar-sign"></i>
+                </div>
+
+                <div class="bg-[#050505] border border-[#2c2c2c] border-l-[3.5px] border-l-[#f1c40f] px-2.5 py-1.5 flex justify-between items-center">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-[8.5px] font-bold uppercase tracking-[0.5px] text-[#f1c40f]">BTC EQUIVALENT</span>
+                        <span class="text-[0.9rem] sm:text-[0.96rem] font-normal text-white leading-tight"><%= typeof btcEquivalent === "undefined" || btcEquivalent === null ? "Rate unavailable" : `${btcEquivalent} BTC` %></span>
+                    </div>
+                    <i class="text-[0.9rem] text-[#f0f0f0] fa fa-coins"></i>
+                </div>
+
+                <div class="bg-[#050505] border border-[#2c2c2c] border-l-[3.5px] border-l-[#2ecc71] px-2.5 py-1.5 flex justify-between items-center">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-[8.5px] font-bold uppercase tracking-[0.5px] text-[#2ecc71]">INVESTED</span>
+                        <span class="text-[0.9rem] sm:text-[0.96rem] font-normal text-white leading-tight"><%= user.currency %> : <%= user.deposit ? user.deposit.toString() : "0" %></span>
+                    </div>
+                    <i class="text-[0.9rem] text-[#f0f0f0] fa fa-dollar-sign"></i>
+                </div>
+
+                <div class="bg-[#050505] border border-[#2c2c2c] border-l-[3.5px] border-l-[#3498db] px-2.5 py-1.5 flex justify-between items-center">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-[8.5px] font-bold uppercase tracking-[0.5px] text-[#3498db]">ACCOUNT LEVEL</span>
+                        <span class="text-[0.9rem] sm:text-[0.96rem] font-normal text-white leading-tight"><%= user.account_type %></span>
+                    </div>
+                    <i class="text-[0.9rem] text-[#f0f0f0] fa fa-university"></i>
+                </div>
+            </div>
+
+            <!-- TradingView Advanced Chart -->
+            <div class="px-2 sm:px-2.5 h-[235px] sm:h-[270px] mt-1.5 w-full max-w-full overflow-hidden">
+                <!-- TradingView Widget BEGIN -->
+                <div class="tradingview-widget-container h-full w-full">
+                    <div class="tradingview-widget-container__widget h-[calc(100%-28px)] w-full"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                    {
+                        "autosize": true,
+                        "symbol": "COINBASE:BTCUSD",
+                        "interval": "D",
+                        "timezone": "Etc/UTC",
+                        "theme": "dark",
+                        "style": "1",
+                        "locale": "en",
+                        "enable_publishing": false,
+                        "backgroundColor": "rgba(10, 10, 10, 1)",
+                        "gridColor": "rgba(42, 46, 57, 0.08)",
+                        "hide_top_toolbar": false,
+                        "hide_legend": false,
+                        "save_image": false,
+                        "container_id": "tradingview_chart",
+                        "support_host": "https://www.tradingview.com"
+                    }
+                    </script>
+                </div>
+                <!-- TradingView Widget END -->
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggleBtn = document.getElementById('sidebarToggle');
+            var sidebar = document.getElementById('sidebar');
+
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('expanded');
+                    sidebar.classList.toggle('w-[168px]');
+                    sidebar.querySelectorAll('span').forEach(function(label) {
+                        label.classList.toggle('opacity-100');
+                    });
+                });
+            }
+        });
+    </script>
+
+    <%- include("partials/livechat") %>
+</body>
+</html>
